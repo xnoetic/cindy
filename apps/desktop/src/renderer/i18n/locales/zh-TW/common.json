@@ -1760,7 +1760,6 @@
         "manualModelLabel": "{{agent}} 模型 ID",
         "manualModelPlaceholder": "例如 local-model",
         "addManualModel": "新增模型",
-        "recommended": "推薦",
         "modelsHint": "勾選的模型將出現在對話的模型選擇器中，對可用的 CLI 同時生效；之後可在供應商詳情裡隨時調整。",
         "noModelSelected": "請至少勾選一個模型",
         "createdToast": "已新增「{{name}}」",

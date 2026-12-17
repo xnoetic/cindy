@@ -1760,7 +1760,6 @@
         "manualModelLabel": "{{agent}} モデル ID",
         "manualModelPlaceholder": "例: local-model",
         "addManualModel": "モデルを追加",
-        "recommended": "推奨",
         "modelsHint": "チェックしたモデルはチャットのモデル選択に表示され、利用可能なすべての CLI に同時に適用されます。プロバイダー詳細からいつでも調整できます。",
         "noModelSelected": "モデルを 1 つ以上選択してください",
         "createdToast": "「{{name}}」を追加しました",
