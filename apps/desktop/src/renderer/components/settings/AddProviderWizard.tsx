@@ -6,8 +6,8 @@
  *           完整表单 CustomProviderDialog)。鉴权方式由供应商定义决定,不让用户猜。
  *   Step 2 连接:OAuth 渠道 = 一键授权(复用既有鉴权流,成功即完成,模型走动态
  *           发现链路,无第 3 步);预设 = 名称 + API Key(baseUrl 由预设携带)。
- *   Step 3 选择模型(仅预设):自动拉取列模型端点,预设推荐模型预勾;拉取失败
- *           降级为「仅预设推荐模型」仍可完成(不把用户堵死在网络错误上)。
+ *   Step 3 选择模型(仅预设):自动拉取列模型端点,预设模型预勾;拉取失败
+ *           降级为「仅预设模型」仍可完成(不把用户堵死在网络错误上)。
  *
  * codex 兼容性提示:数据驱动 —— 预设/供应商只声明单 runtime 时显示「仅支持 X」
  * 说明行;不在向导里做运行时探测(探测能力在编辑表单的「测试连接」,后续迭代再
@@ -373,8 +373,8 @@ export function AddProviderWizard({
   >({ status: 'idle' });
   const [manualModelIds, setManualModelIds] = useState<Partial<Record<AgentKind, string>>>({});
   /**
-   * 勾选清单:id → { name, checked, recommended, agents }。Map 保序(推荐在前,拉取新增在后)。
-   * agents = 该模型归属的 runtime:预设推荐模型归属「预设里列出它的那些 runtime」;拉取新增
+   * 勾选清单:id → { name, checked, agents }。Map 保序(预设在先,拉取新增在后)。
+   * agents = 该模型归属的 runtime:预设模型归属「预设里列出它的那些 runtime」;拉取新增
    * 归属「实际返回它的那个端点的 runtime」——完成创建时按归属分发,**不**把统一列表复制进
    * 每个 runtime(双 runtime 预设两端模型集可以不同,cc-only 模型不能写进 codex,反之亦然)。
    */
@@ -398,7 +398,6 @@ export function AddProviderWizard({
       {
         name: string;
         checked: boolean;
-        recommended: boolean;
         agents: AgentKind[];
         /** 列模型端点上报的上下文窗口,**按 agent 分槽**(同一 id 双端可不同,如
          *  cc=1M / codex=272K);完成创建时按所属 runtime 取值,预设值优先、本值兜底。 */
@@ -793,13 +792,12 @@ export function AddProviderWizard({
       );
     });
     if (!editableBaseUrlsValid) return;
-    // 预设推荐模型先入清单(预勾);归属 = 预设里列出该模型的全部 runtime。
+    // 预设模型先入清单(预勾);归属 = 预设里列出该模型的全部 runtime。
     const initial = new Map<
       string,
       {
         name: string;
         checked: boolean;
-        recommended: boolean;
         agents: AgentKind[];
         contextWindows?: Partial<Record<AgentKind, number>>;
         routes?: Partial<Record<AgentKind, ProviderModelRouteConfig>>;
@@ -817,7 +815,6 @@ export function AddProviderWizard({
           initial.set(m.id, {
             name: m.name,
             checked: true,
-            recommended: true,
             agents: [agent],
             ...(m.route ? { routes: { [agent]: m.route } } : {}),
           });
@@ -964,7 +961,6 @@ export function AddProviderWizard({
             next.set(m.id, {
               name: m.name,
               checked: false,
-              recommended: false,
               agents: [agent],
               ...(m.contextWindow !== undefined
                 ? { contextWindows: { [agent]: m.contextWindow } }
@@ -1010,7 +1006,6 @@ export function AddProviderWizard({
             : {
                 name: id,
                 checked: true,
-                recommended: false,
                 agents: [agent],
               },
         );
@@ -1856,17 +1851,6 @@ export function AddProviderWizard({
                                     v.agents[0] === 'claude-code' ? 'codex' : 'claude-code'
                                   ],
                               })}
-                            </span>
-                          )}
-                          {v.recommended && (
-                            <span
-                              className="flex h-[18px] shrink-0 items-center rounded-full px-2 text-11 font-medium"
-                              style={{
-                                backgroundColor: 'var(--surface-chip)',
-                                color: 'var(--text-secondary)',
-                              }}
-                            >
-                              {t('settings.providers.wizard.recommended')}
                             </span>
                           )}
                         </button>

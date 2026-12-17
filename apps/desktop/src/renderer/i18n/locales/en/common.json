@@ -1761,7 +1761,6 @@
         "manualModelLabel": "{{agent}} model ID",
         "manualModelPlaceholder": "e.g. local-model",
         "addManualModel": "Add model",
-        "recommended": "Recommended",
         "modelsHint": "Checked models appear in the chat model picker and apply to every CLI where they're available; adjust anytime in provider details.",
         "noModelSelected": "Select at least one model",
         "createdToast": "Added {{name}}",
